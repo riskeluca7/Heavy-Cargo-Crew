@@ -1,0 +1,137 @@
+import React from "react";
+import { motion } from "framer-motion";
+import { Truck, Gauge, Wrench, Users, Wind, Calendar, Play, Image as ImageIcon, ArrowRight, Download } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import { Badge } from "@/components/ui/badge";
+
+// Heavy Cargo Crew – Single-file React landing page
+// Farben: Orange (#ff6a00) & Schwarz, mit moderner, spieliger Ästhetik
+// Hinweise:
+// - TailwindCSS vorausgesetzt
+// - shadcn/ui Komponenten sind verfügbar
+// - Platzhalter-Bilder/Videos können später ersetzt werden
+
+const features = [
+  {
+    icon: <Users className="h-6 w-6" />, 
+    title: "Konvoi-Multiplayer",
+    desc: "Starte mit deiner Crew, sichere Fracht & koordiniere Routen in Echtzeit.",
+  },
+  {
+    icon: <Wrench className="h-6 w-6" />, 
+    title: "Tuning & Mods",
+    desc: "Baue Motoren um, passe Fahrwerk & Beleuchtung an – teile deine Presets.",
+  },
+  {
+    icon: <Gauge className="h-6 w-6" />, 
+    title: "Schwerlast-Missionen",
+    desc: "Gigantische Rotorblätter, Brückenteile & Industrieanlagen – millimetergenau.",
+  },
+  {
+    icon: <Wind className="h-6 w-6" />, 
+    title: "Wetter & Physik",
+    desc: "Glätte, Seitenwind & Ladungsgewicht fordern deine Skills – jede Fahrt zählt.",
+  },
+];
+
+const roadmap = [
+  { q: "Q4 2025", items: ["Closed Beta", "Modding-SDK v0.9", "Konvoi-Voicechat"] },
+  { q: "Q1 2026", items: ["Open Beta", "eSport-Events", "Fotomodus Pro"] },
+  { q: "Q2 2026", items: ["Release 1.0", "Steam/Console", "Community-Hubs"] },
+];
+
+export default function HeavyCargoCrewLanding() {
+  return (
+    <div className="min-h-screen bg-black text-white selection:bg-orange-500 selection:text-black">
+      {/* Background accents */}
+      <div className="fixed inset-0 -z-10">
+        <div className="absolute inset-0 bg-gradient-to-b from-black via-zinc-950 to-black" />
+        <div className="absolute inset-0 opacity-10" style={{
+          backgroundImage: `radial-gradient(circle at 1px 1px, #ffffff 1px, transparent 0)`,
+          backgroundSize: "24px 24px"
+        }} />
+        <div className="absolute -top-32 left-1/2 -translate-x-1/2 h-72 w-[48rem] rounded-full blur-3xl opacity-30" style={{background:"linear-gradient(90deg, #ff6a00, #ffb000)"}} />
+      </div>
+
+      {/* NAV */}
+      <header className="sticky top-0 z-30 backdrop-blur supports-[backdrop-filter]:bg-black/40 border-b border-zinc-800/60">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="flex h-16 items-center justify-between">
+            <a href="#home" className="flex items-center gap-3">
+              <div className="h-9 w-9 grid place-items-center rounded-xl bg-gradient-to-br from-orange-500 to-amber-500 text-black shadow-inner">
+                <Truck className="h-5 w-5" />
+              </div>
+              <span className="font-extrabold tracking-wider text-xl">
+                Heavy <span className="text-orange-500">Cargo</span> Crew
+              </span>
+            </a>
+            <nav className="hidden md:flex items-center gap-6 text-sm text-zinc-300">
+              <a href="#features" className="hover:text-white">Features</a>
+              <a href="#trailer" className="hover:text-white">Trailer</a>
+              <a href="#screens" className="hover:text-white">Screens</a>
+              <a href="#roadmap" className="hover:text-white">Roadmap</a>
+              <a href="#newsletter" className="hover:text-white">Newsletter</a>
+            </nav>
+            <div className="flex items-center gap-3">
+              <Button className="bg-orange-500 text-black hover:bg-orange-400">
+                <Download className="h-4 w-4 mr-2" /> Demo anfragen
+              </Button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      {/* HERO */}
+      <section id="home" className="relative">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-20 sm:py-28">
+          <div className="grid lg:grid-cols-2 gap-12 items-center">
+            <motion.div initial={{opacity:0, y:20}} animate={{opacity:1, y:0}} transition={{duration:0.6}}>
+              <Badge className="mb-4 bg-zinc-900 border border-zinc-700 text-zinc-200">Neue Simulation</Badge>
+              <h1 className="text-4xl sm:text-5xl font-extrabold leading-tight">
+                Baue deine <span className="text-orange-500">Crew</span> auf.
+                Meistere <span className="text-orange-500">Schwerlast</span>.
+              </h1>
+              <p className="mt-5 text-zinc-300 text-lg max-w-xl">
+                Heavy Cargo Crew ist die next‑gen LKW‑Simulation für gigantische Frachten
+                und präzises Manövrieren. Werde Teil eines Teams, plane Konvois
+                und liefere, was andere nicht bewegen können.
+              </p>
+              <div className="mt-8 flex flex-wrap gap-3">
+                <Button className="bg-orange-500 text-black hover:bg-orange-400">
+                  <Play className="h-4 w-4 mr-2" /> Trailer abspielen
+                </Button>
+                <Button variant="outline" className="border-zinc-700 text-white hover:bg-zinc-900">
+                  <ArrowRight className="h-4 w-4 mr-2" /> Roadmap ansehen
+                </Button>
+              </div>
+              <div className="mt-6 flex items-center gap-6 text-sm text-zinc-400">
+                <div className="flex items-center gap-2"><Truck className="h-4 w-4 text-orange-500"/> Realistische Zugmaschinen</div>
+                <div className="flex items-center gap-2"><Wrench className="h-4 w-4 text-orange-500"/> Tiefgreifendes Tuning</div>
+              </div>
+            </motion.div>
+            <motion.div initial={{opacity:0, y:20}} animate={{opacity:1, y:0}} transition={{duration:0.7, delay:0.1}}>
+              <div className="relative aspect-[16/10] rounded-2xl overflow-hidden border border-zinc-800 bg-zinc-900">
+                <div className="absolute inset-0 bg-gradient-to-tr from-orange-500/20 to-transparent" />
+                <div className="absolute inset-0 grid place-items-center text-zinc-600">
+                  <ImageIcon className="h-12 w-12" />
+                </div>
+                <div className="absolute bottom-3 right-3 px-2 py-1 rounded bg-black/60 text-xs border border-zinc-800">
+                  Hero‑Screenshot Platzhalter
+                </div>
+              </div>
+            </motion.div>
+          </div>
+        </div>
+      </section>
+
+      {/* FEATURES */}
+      <section id="features" className="py-16 sm:py-24 border-t border-zinc-800/60 bg-zinc-950/40">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="flex items-end justify-between mb-10">
+            <h2 className="text-3xl font-bold">Kern-Features</h2>
+            <Badge className="bg-orange-500 text-black">Alpha Build</Badge>
+          </div>
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+            {features.map((f, i) => (
